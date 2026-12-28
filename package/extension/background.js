@@ -48,15 +48,25 @@ function connectHost() {
     void chrome.runtime.lastError; // chưa cài chương trình phụ, hoặc trình cài đang thay file
     hostPort = null;
     chrome.alarms.create("connect-host", { delayInMinutes: 1 });
+    setTimeout(reloadIfUpdated, 5000);
   });
   port.postMessage({ cmd: "listen" });
+}
+
+// Trình cài vừa chép bản mới (nó tắt chương trình phụ nên kết nối bị ngắt): tự tải lại, khỏi bấm ↻ ở chrome://extensions.
+// Extension nạp từ thư mục nên fetch đọc đúng file đang có trên đĩa.
+async function reloadIfUpdated() {
+  try {
+    const { version } = await (await fetch(chrome.runtime.getURL("manifest.json"), { cache: "no-store" })).json();
+    if (version !== chrome.runtime.getManifest().version) chrome.runtime.reload();
+  } catch { /* đang chép dở: lần kiểm tra sau sẽ thấy */ }
 }
 
 chrome.runtime.onStartup.addListener(connectHost);
 chrome.runtime.onInstalled.addListener(connectHost);
 chrome.tabs.onActivated.addListener(connectHost);
 chrome.tabs.onUpdated.addListener(connectHost);
-chrome.alarms.onAlarm.addListener(connectHost);
+chrome.alarms.onAlarm.addListener(async () => { await reloadIfUpdated(); connectHost(); });
 connectHost();
 
 chrome.action.onClicked.addListener(() => openMenu());

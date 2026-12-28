@@ -24,6 +24,7 @@ global mToggle := "Bật phím tắt"
 global mStartup := "Khởi động cùng Windows"
 global mOpen := "Mở menu tab nhạc"
 global mKeys := "Đổi phím tắt…"
+global mUpdate := "Kiểm tra cập nhật…"
 global mUninstall := "Gỡ cài đặt…"
 global mExit := "Thoát"
 
@@ -50,12 +51,15 @@ BuildTray() {
     t.Add(mOpen, (*) => OpenTabMenu())
     t.Add(mKeys, ShowKeys)
     t.Add()
+    t.Add(mUpdate, RunUpdate)
     t.Add(mUninstall, RunUninstall)
     t.Add(mExit, (*) => ExitApp())
     t.Default := mToggle        ; nháy đúp vào icon = bật / tắt
     t.ClickCount := 2
     if !FileExist(AppDir "\uninstall.ps1")
         t.Disable(mUninstall)
+    if !FileExist(AppDir "\update.ps1")
+        t.Disable(mUpdate)
     OnMessage(0x404, OnTrayClick)
     RefreshTray()
 }
@@ -212,6 +216,10 @@ KeyProblem(key) {
     if RegExMatch(key, "[#^!].") || RegExMatch(key, "i)^\+?F\d+$")
         return ""
     return "cần có Win, Ctrl hoặc Alt, nếu không sẽ không gõ được phím đó nữa."
+}
+
+RunUpdate(*) {
+    Run('powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' AppDir '\update.ps1" -Startup ' (StartupOn() ? "yes" : "no"), A_Temp, "Hide")
 }
 
 RunUninstall(*) {

@@ -36,7 +36,7 @@ try {
 
     # Chỉ xóa những gì trình cài đã chép; thư mục chỉ bị xóa khi không còn gì khác bên trong
     foreach ($name in 'extension', 'SoundShortcut.ahk', 'hotkeys.ini', 'app.ico', 'app-off.ico', 'TabMediaMenu.lnk',
-                      'TabMediaHost.exe', 'audio-host.json', 'uninstall.ps1') {
+                      'TabMediaHost.exe', 'audio-host.json', 'uninstall.ps1', 'update.ps1') {
         $path = Join-Path $dest $name
         if (Test-Path $path) { Remove-Item $path -Recurse -Force }
     }

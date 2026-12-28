@@ -4,7 +4,7 @@ Dừng/phát nhạc từng tab Chrome và chỉnh âm lượng bằng phím tắ
 
 - **Win + Alt + Q**: mở menu các tab có nhạc: bấm vào tên để mở tab đó (Shift + 1–9), bấm nút ▶ hoặc số 1–9 để dừng/phát. Kéo hoặc bấm trên thanh thời gian để tua, hoặc rê chuột vào dòng để bấm ±10 giây (trừ phát trực tiếp). Nút bảng màu ở góc trên: đổi màu, nền sáng / tối. Trang có hỗ trợ thì có thêm nút bài trước / bài sau và cửa sổ nổi (picture-in-picture). Menu mở tới khi bấm ra ngoài hoặc Esc, và nhớ chỗ bạn kéo tới. **Win + Alt + W / S**: tăng / giảm âm lượng.
 - Cùng menu đó có phần **Ứng dụng khác**: âm lượng và tắt tiếng riêng cho từng app Windows đang kêu (game, Discord…), kéo thanh loa hoặc lăn chuột trên dòng để chỉnh; app có báo cho Windows (mpv, Spotify…) thì dừng/phát, tua, chuyển bài được. Chrome phải đang mở.
-- Icon nốt nhạc ở khay hệ thống: nháy đúp để bật/tắt phím tắt; chuột phải để đổi cả ba phím trên (**Đổi phím tắt…**, lưu ở `hotkeys.ini` trong thư mục cài, cập nhật không mất), chọn khởi động cùng Windows, gỡ, thoát.
+- Icon nốt nhạc ở khay hệ thống: nháy đúp để bật/tắt phím tắt; chuột phải để đổi cả ba phím trên (**Đổi phím tắt…**, lưu ở `hotkeys.ini` trong thư mục cài, cập nhật không mất), chọn khởi động cùng Windows, kiểm tra cập nhật, gỡ, thoát.
 - Lỡ thoát app thì nháy đúp `TabMediaMenu.lnk` trong thư mục cài để bật lại.
 
 ## Cài
@@ -13,6 +13,12 @@ Dừng/phát nhạc từng tab Chrome và chỉnh âm lượng bằng phím tắ
 2. Ở `chrome://extensions`: bật Developer mode → Load unpacked → chọn thư mục `extension` trong chỗ cài (đường dẫn đã chép sẵn vào clipboard).
 
 Không phải đặt phím trong Chrome: Win + Alt + Q báo thẳng cho extension qua chương trình phụ.
+
+## Cập nhật
+
+Chuột phải vào icon → **Kiểm tra cập nhật…**. Có bản mới thì app hỏi, tải `tab-media-menu.zip` từ nhánh `main` của repo này rồi tự cài. Chỗ cài, phím tắt đã đổi và lựa chọn khởi động cùng Windows giữ nguyên; extension tự tải lại trong khoảng một phút.
+
+Ra bản mới: tăng `version` trong `package/extension/manifest.json`, tạo lại zip (xem dưới), rồi push cả hai lên `main`.
 
 ## Gỡ
 

@@ -150,7 +150,7 @@ Get-CimInstance Win32_Process -Filter "Name LIKE 'AutoHotkey%'" |
 Get-Process TabMediaHost -ErrorAction SilentlyContinue | Stop-Process -Force
 New-Item -ItemType Directory -Force $dest | Out-Null
 Copy-Item (Join-Path $src 'extension') $dest -Recurse -Force
-foreach ($name in 'SoundShortcut.ahk', 'app.ico', 'app-off.ico', 'uninstall.ps1') {
+foreach ($name in 'SoundShortcut.ahk', 'app.ico', 'app-off.ico', 'uninstall.ps1', 'update.ps1') {
     Copy-Item (Join-Path $src $name) $dest -Force
 }
 # Đổi chỗ cài thì mang theo phím tắt người dùng đã đổi
@@ -249,7 +249,7 @@ if ($moved) {
         $running = @(Get-Process TabMediaHost -ErrorAction SilentlyContinue)
         if ($running) { $running | Stop-Process -Force; $running | Wait-Process -Timeout 5 -ErrorAction SilentlyContinue }
         foreach ($name in 'extension', 'SoundShortcut.ahk', 'hotkeys.ini', 'app.ico', 'app-off.ico', 'TabMediaMenu.lnk',
-                          'TabMediaHost.exe', 'audio-host.json', 'uninstall.ps1') {
+                          'TabMediaHost.exe', 'audio-host.json', 'uninstall.ps1', 'update.ps1') {
             $path = Join-Path $old $name
             if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Recurse -Force }
         }
